@@ -1,0 +1,1276 @@
+```html
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>දහම් පාසල් 8 ශ්‍රේණිය - බුද්ධ ධර්මය බහුවරණ ප්‍රශ්නාවලිය</title>
+  <!-- Tailwind CSS for responsive styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Noto Sans Sinhala & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Custom Typography & Base Aesthetics */
+    body {
+      font-family: 'Noto Sans Sinhala', 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top right, #fef3c7 0%, #fffbeb 35%, #f8fafc 100%);
+      min-height: 100vh;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Glassmorphism Card Style */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      box-shadow: 0 20px 40px -15px rgba(180, 83, 9, 0.12), 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    /* Decorative Buddhist Flag Top Accent Bar */
+    .buddhist-flag-bar {
+      height: 6px;
+      background: linear-gradient(
+        to right,
+        #0052cc 0%, #0052cc 20%,
+        #f59e0b 20%, #f59e0b 40%,
+        #dc2626 40%, #dc2626 60%,
+        #ffffff 60%, #ffffff 80%,
+        #ea580c 80%, #ea580c 100%
+      );
+    }
+
+    /* Smooth Transitions & Animations */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+
+    /* Custom Scrollbar for Review Section */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #fef3c7;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d97706;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-between antialiased selection:bg-amber-200 selection:text-amber-950">
+
+  <!-- Top Buddhist Flag Accent Line -->
+  <div class="buddhist-flag-bar w-full sticky top-0 z-50 shadow-sm"></div>
+
+  <!-- Main Header -->
+  <header class="w-full max-w-3xl mx-auto px-4 pt-6 pb-2">
+    <div class="flex items-center justify-between bg-white/80 backdrop-blur-md border border-amber-200/80 rounded-2xl px-4 py-3 shadow-sm">
+      <div class="flex items-center gap-3">
+        <!-- Dharmachakra SVG Icon -->
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-white shadow-md shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="8"/>
+            <circle cx="12" cy="12" r="2.5"/>
+            <line x1="12" y1="2" x2="12" y2="9.5"/>
+            <line x1="12" y1="14.5" x2="12" y2="22"/>
+            <line x1="2" y1="12" x2="9.5" y2="12"/>
+            <line x1="14.5" y1="12" x2="22" y2="12"/>
+            <line x1="4.93" y1="4.93" x2="10.23" y2="10.23"/>
+            <line x1="13.77" y1="13.77" x2="19.07" y2="19.07"/>
+            <line x1="19.07" y1="4.93" x2="13.77" y2="10.23"/>
+            <line x1="10.23" y1="13.77" x2="4.93" y2="19.07"/>
+          </svg>
+        </div>
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full">දහම් පාසල් අධ්‍යාපන</span>
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-800 leading-tight mt-0.5">8 ශ්‍රේණිය - බුද්ධ ධර්මය</h1>
+        </div>
+      </div>
+
+      <!-- Home / Reset Button (Visible during quiz or result) -->
+      <button id="headerHomeBtn" onclick="confirmReturnHome()" class="hidden items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-amber-700 bg-slate-100 hover:bg-amber-50 px-3 py-2 rounded-xl transition-colors border border-slate-200">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        <span>මුල් පිටුව</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-grow w-full max-w-3xl mx-auto px-4 py-4 flex flex-col justify-center">
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 1: START / QUESTION COUNT SELECTION SCREEN         -->
+    <!-- ========================================================= -->
+    <section id="startScreen" class="glass-card rounded-3xl p-6 sm:p-8 animate-fade-up">
+      <div class="text-center max-w-xl mx-auto">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-amber-100 text-amber-600 mb-4 shadow-inner">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug">
+          බහුවරණ ප්‍රශ්න පුහුණුව
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2 leading-relaxed">
+          8 වසර දහම් පාසල් බුද්ධ ධර්මය පෙළපොත ඇසුරින් සැකසූ ප්‍රශ්නාවලියයි. ඔබට අවශ්‍ය ප්‍රශ්න ගණන තෝරා පරීක්ෂණය ආරම්භ කරන්න.
+        </p>
+      </div>
+
+      <!-- Rules Info Box -->
+      <div class="mt-6 bg-amber-50/90 border border-amber-200 rounded-2xl p-4 sm:p-5">
+        <h3 class="text-sm font-bold text-amber-900 flex items-center gap-2 mb-2.5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-amber-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+          </svg>
+          විශේෂ උපදෙස්:
+        </h3>
+        <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+          <li class="flex items-start gap-2">
+            <span class="text-amber-600 font-bold">•</span>
+            <span>එක් ප්‍රශ්නයකට පිළිතුරු ලබා දීමට <strong>අවස්ථා 2ක්</strong> හිමිවේ (පිළිතුරක් තේරූ පසු අවශ්‍ය නම් <strong>එක් වතාවක්</strong> පමණක් එය වෙනස් කළ හැක).</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-amber-600 font-bold">•</span>
+            <span>සෑම වාරයකදීම ප්‍රශ්න අහඹු ලෙස (Random) මාරු වී ලැබේ.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-amber-600 font-bold">•</span>
+            <span>ප්‍රශ්නාවලිය අවසානයේදී <strong>මුරපදය (Password)</strong> ඇතුළත් කර ඔබේ ලකුණු සහ නිවැරදි පිළිතුරු පරීක්ෂා කළ හැක.</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Question Count Selection -->
+      <div class="mt-6">
+        <label class="block text-sm font-bold text-slate-800 mb-3 text-center">
+          ප්‍රශ්න ගණන තෝරන්න (මුළු ප්‍රශ්න <span id="totalBankCount" class="text-amber-600">50</span> ක් ඇත):
+        </label>
+
+        <!-- Preset Pills -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5" id="presetButtons">
+          <button type="button" onclick="selectPresetCount(10, this)" class="preset-btn py-3 px-3 rounded-2xl border-2 border-slate-200 bg-white font-bold text-slate-700 hover:border-amber-400 transition-all text-sm sm:text-base">
+            ප්‍රශ්න 10
+          </button>
+          <button type="button" onclick="selectPresetCount(20, this)" class="preset-btn py-3 px-3 rounded-2xl border-2 border-amber-500 bg-amber-50 font-bold text-amber-900 shadow-sm transition-all text-sm sm:text-base">
+            ප්‍රශ්න 20
+          </button>
+          <button type="button" onclick="selectPresetCount(30, this)" class="preset-btn py-3 px-3 rounded-2xl border-2 border-slate-200 bg-white font-bold text-slate-700 hover:border-amber-400 transition-all text-sm sm:text-base">
+            ප්‍රශ්න 30
+          </button>
+          <button type="button" onclick="selectPresetCount(40, this)" class="preset-btn py-3 px-3 rounded-2xl border-2 border-slate-200 bg-white font-bold text-slate-700 hover:border-amber-400 transition-all text-sm sm:text-base">
+            ප්‍රශ්න 40
+          </button>
+          <button type="button" onclick="selectPresetCount('ALL', this)" class="preset-btn col-span-2 sm:col-span-1 py-3 px-3 rounded-2xl border-2 border-slate-200 bg-white font-bold text-slate-700 hover:border-amber-400 transition-all text-sm sm:text-base">
+            සියල්ල (50)
+          </button>
+        </div>
+
+        <!-- Custom Number Input Option -->
+        <div class="mt-4 flex flex-col sm:flex-row items-center justify-center gap-2 bg-slate-50 p-3 rounded-2xl border border-slate-200">
+          <span class="text-xs sm:text-sm font-medium text-slate-600">නැතහොත් ඔබට කැමති ගණනක් ඇතුළත් කරන්න:</span>
+          <div class="flex items-center gap-2">
+            <input type="number" id="customCountInput" min="1" max="50" value="20" oninput="handleCustomCountInput(this.value)"
+              class="w-24 text-center font-bold text-slate-900 bg-white border-2 border-slate-300 focus:border-amber-500 focus:outline-none rounded-xl py-1.5 px-2 text-base">
+            <span class="text-xs font-semibold text-slate-500">ප්‍රශ්න</span>
+          </div>
+        </div>
+        <p id="countErrorMsg" class="hidden text-center text-xs font-bold text-red-600 mt-2"></p>
+      </div>
+
+      <!-- Start Button -->
+      <div class="mt-7">
+        <button type="button" onclick="startQuiz()" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-600 text-white font-extrabold text-base sm:text-lg shadow-lg shadow-amber-500/30 active:scale-[0.99] transition-all flex items-center justify-center gap-2.5">
+          <span>ප්‍රශ්නාවලිය ආරම්භ කරන්න</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 2: ACTIVE QUIZ SCREEN                              -->
+    <!-- ========================================================= -->
+    <section id="quizScreen" class="hidden glass-card rounded-3xl p-5 sm:p-8 animate-fade-up">
+      <!-- Top Progress & Status Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200/80">
+        <div class="flex items-center gap-2">
+          <span class="bg-slate-800 text-white text-xs sm:text-sm font-bold px-3 py-1.5 rounded-xl">
+            ප්‍රශ්නය <span id="currentQNum">1</span> / <span id="totalQNum">20</span>
+          </span>
+          <span id="lessonBadge" class="hidden sm:inline-block bg-amber-100 text-amber-800 text-xs font-semibold px-3 py-1.5 rounded-xl">
+            8 ශ්‍රේණිය
+          </span>
+        </div>
+
+        <!-- 2-Chances Status Indicator -->
+        <div id="chanceBadge" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
+          </svg>
+          <span id="chanceText">පිළිතුරු තේරීමට අවස්ථා 2ක් ඇත</span>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mt-3">
+        <div id="progressBar" class="h-full bg-gradient-to-r from-amber-500 to-orange-500 transition-all duration-300 rounded-full" style="width: 5%"></div>
+      </div>
+
+      <!-- Question Text -->
+      <div class="mt-6 mb-5">
+        <h2 id="questionText" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed">
+          ප්‍රශ්නය මෙතැන දිස්වේ...
+        </h2>
+      </div>
+
+      <!-- Options List -->
+      <div id="optionsContainer" class="space-y-3">
+        <!-- Options injected dynamically -->
+      </div>
+
+      <!-- Helper Notice about Selection -->
+      <div id="selectionHint" class="mt-4 text-xs sm:text-sm text-center font-medium text-slate-500 min-h-[20px]">
+        කරුණාකර නිවැරදි යැයි සිතන පිළිතුර තෝරන්න.
+      </div>
+
+      <!-- Navigation Footer -->
+      <div class="mt-6 pt-4 border-t border-slate-200/80 flex items-center justify-between gap-3">
+        <button type="button" id="prevBtn" onclick="prevQuestion()" class="py-3 px-4 sm:px-5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm transition-all disabled:opacity-40 disabled:pointer-events-none flex items-center gap-1.5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+          </svg>
+          <span>පෙර ප්‍රශ්නය</span>
+        </button>
+
+        <button type="button" id="nextBtn" onclick="nextQuestion()" disabled class="py-3 px-6 sm:px-8 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-bold text-sm sm:text-base shadow-md shadow-amber-500/25 transition-all disabled:opacity-40 disabled:pointer-events-none flex items-center gap-2">
+          <span id="nextBtnText">ඊළඟ ප්‍රශ්නය</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 3: PASSWORD LOCK SCREEN FOR RESULTS                -->
+    <!-- ========================================================= -->
+    <section id="passwordScreen" class="hidden glass-card rounded-3xl p-6 sm:p-10 animate-fade-up text-center max-w-md mx-auto w-full">
+      <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-4 shadow-inner">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
+
+      <span class="inline-block text-xs font-bold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full mb-2">
+        ප්‍රශ්නාවලිය සාර්ථකව අවසන්!
+      </span>
+      <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+        ප්‍රතිඵල බැලීමට මුරපදය ඇතුළත් කරන්න
+      </h2>
+      <p class="text-xs sm:text-sm text-slate-600 mt-2">
+        ඔබ ලබාගත් ලකුණු සහ නිවැරදි පිළිතුරු පරීක්ෂා කිරීම සඳහා නියමිත මුරපදය (Password) ඇතුළත් කරන්න.
+      </p>
+
+      <form onsubmit="verifyPassword(event)" class="mt-6 space-y-4">
+        <div class="relative">
+          <input type="password" id="resultPasswordInput" inputmode="numeric" placeholder="මුරපදය ඇතුළත් කරන්න..."
+            class="w-full text-center tracking-widest text-lg font-bold py-3.5 px-12 rounded-2xl border-2 border-slate-300 bg-white focus:border-amber-500 focus:outline-none text-slate-900">
+          
+          <!-- Toggle Password Visibility -->
+          <button type="button" onclick="togglePasswordVisibility()" aria-label="මුරපදය පෙන්වන්න"
+            class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1">
+            <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+
+        <p id="passwordErrorMsg" class="hidden text-xs sm:text-sm font-bold text-red-600 bg-red-50 border border-red-200 py-2 px-3 rounded-xl">
+          ඇතුළත් කළ මුරපදය වැරදිය! කරුණාකර නැවත උත්සාහ කරන්න.
+        </p>
+
+        <button type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-extrabold text-base shadow-lg shadow-amber-500/30 transition-all">
+          ප්‍රතිඵල පෙන්වන්න
+        </button>
+      </form>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 4: RESULTS & ANSWER REVIEW SCREEN                  -->
+    <!-- ========================================================= -->
+    <section id="resultScreen" class="hidden space-y-5 animate-fade-up">
+      <!-- Score Summary Card -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8 text-center">
+        <div id="trophyBadge" class="w-20 h-20 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center mx-auto mb-4 shadow-lg shadow-amber-500/30">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+          </svg>
+        </div>
+
+        <h2 id="resultGradeTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+          ඉතා විශිෂ්ටයි!
+        </h2>
+        <p id="resultGradeSubtitle" class="text-sm sm:text-base text-slate-600 mt-1">
+          ඔබ 8 ශ්‍රේණිය බුද්ධ ධර්මය ප්‍රශ්නාවලිය සාර්ථකව සම්පූර්ණ කළා.
+        </p>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-3 gap-3 mt-6">
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 sm:p-4">
+            <span class="block text-xs font-bold text-amber-800">ප්‍රතිශතය</span>
+            <span id="scorePercentage" class="block text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">0%</span>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 sm:p-4">
+            <span class="block text-xs font-bold text-emerald-800">නිවැරදි</span>
+            <span id="correctCount" class="block text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">0</span>
+          </div>
+          <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3 sm:p-4">
+            <span class="block text-xs font-bold text-rose-800">වැරදි</span>
+            <span id="wrongCount" class="block text-2xl sm:text-3xl font-extrabold text-rose-600 mt-1">0</span>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+          <button type="button" onclick="restartSameSettings()" class="py-3.5 px-6 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-bold text-sm sm:text-base shadow-md transition-all flex items-center justify-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+            </svg>
+            <span>අලුත් ප්‍රශ්න වටයක්</span>
+          </button>
+          <button type="button" onclick="goHome()" class="py-3.5 px-6 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 border-2 border-slate-200 font-bold text-sm sm:text-base transition-all">
+            ප්‍රශ්න ගණන වෙනස් කරන්න
+          </button>
+        </div>
+      </div>
+
+      <!-- Detailed Answer Review Section -->
+      <div class="glass-card rounded-3xl p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200">
+          <h3 class="text-lg font-extrabold text-slate-900">පිළිතුරු සමාලෝචනය (Review)</h3>
+          <div class="flex gap-1.5">
+            <button type="button" onclick="filterReview('ALL', this)" class="review-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-800 text-white">සියල්ල</button>
+            <button type="button" onclick="filterReview('WRONG', this)" class="review-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">වැරදුණු පමණක්</button>
+          </div>
+        </div>
+
+        <div id="reviewContainer" class="mt-4 space-y-4 max-h-[520px] overflow-y-auto pr-1">
+          <!-- Review items injected dynamically -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Custom Confirmation Modal (Replaces native confirm()) -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 animate-fade-up text-center">
+      <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-3">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+      </div>
+      <h3 class="text-lg font-extrabold text-slate-900">මුල් පිටුවට යන්නද?</h3>
+      <p class="text-xs sm:text-sm text-slate-600 mt-1.5">
+        ඔබ දැනට කරමින් සිටින ප්‍රශ්නාවලියේ ප්‍රගතිය මැකී යනු ඇත.
+      </p>
+      <div class="mt-5 grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="closeConfirmModal()" class="py-2.5 px-4 rounded-xl border border-slate-300 font-bold text-sm text-slate-700 hover:bg-slate-50">
+          නැත, දිගටම කරන්න
+        </button>
+        <button type="button" onclick="closeConfirmModal(); goHome();" class="py-2.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 font-bold text-sm text-white">
+          ඔව්, මුල් පිටුවට
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Credit Footer -->
+  <footer class="w-full max-w-3xl mx-auto px-4 py-5 text-center">
+    <div class="inline-block bg-white/75 backdrop-blur-sm border border-amber-200/70 rounded-2xl px-5 py-2.5 shadow-sm">
+      <p class="text-xs sm:text-sm font-semibold text-slate-700">
+        නිර්මාණය සහ අදහස: <span class="font-extrabold text-amber-700">Nilupul Sandaruwan</span>
+      </p>
+      <p class="text-[11px] text-slate-500 mt-0.5">
+        දහම් පාසල් 8 ශ්‍රේණිය - බුද්ධ ධර්මය අධ්‍යාපනික යෙදුම
+      </p>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT: QUESTION BANK & APPLICATION LOGIC             -->
+  <!-- ========================================================= -->
+  <script>
+    /**
+     * Comprehensive Grade 8 Daham Pasal Buddhism MCQ Bank (50 Authentic Questions)
+     * Covering Sri Lankan Daham Pasal Grade 8 Syllabus:
+     * - පංචශීලය සහ සමාජ සංවර්ධනය (Panchasila)
+     * - සතර බ්‍රහ්ම විහරණ (Four Sublime States)
+     * - ත්‍රිපිටක සාහිත්‍යය (Tripitaka Literature)
+     * - ආර්ය අෂ්ටාංගික මාර්ගය (Noble Eightfold Path)
+     * - බුදු සිරිතේ වැදගත් අවස්ථා (Life of the Buddha)
+     * - ශාසන ඉතිහාසය සහ සංඝ සමාජය (Buddhist History & Sangha)
+     * - බෞද්ධ සංස්කෘතිය, සාරධර්ම හා පූජනීය ස්ථාන (Buddhist Culture & Values)
+     */
+    const QUESTION_BANK = [
+      {
+        lesson: "පන්සිල් සහ සමාජය",
+        question: "පංචශීලයේ තෙවන ශික්ෂා පදයෙන් ආරක්ෂා වන ප්‍රධාන සමාජ ඒකකය කුමක්ද?",
+        options: ["පවුල් සංස්ථාව", "ආර්ථික ක්‍රමය", "අධ්‍යාපන ක්‍රමය", "පාලන තන්ත්‍රය"],
+        answer: 0
+      },
+      {
+        lesson: "සතර බ්‍රහ්ම විහරණ",
+        question: "සියලු සත්ත්වයෝ නිදුක් වෙත්වා, නීරෝගී වෙත්වා, සුවපත් වෙත්වා යනුවෙන් පැවැත්වෙන බ්‍රහ්ම විහරණය කුමක්ද?",
+        options: ["කරුණාව", "මුදිතාව", "මෛත්‍රිය", "උපේක්ෂාව"],
+        answer: 2
+      },
+      {
+        lesson: "සතර බ්‍රහ්ම විහරණ",
+        question: "අනුන්ගේ දුකේදී සිත උණුවීම සහ එම දුකින් ඔවුන් මුදවා ගැනීමට ඇති කැමැත්ත හැඳින්වෙන්නේ කුමන නමකින්ද?",
+        options: ["මුදිතාව", "කරුණාව", "උපේක්ෂාව", "මෛත්‍රිය"],
+        answer: 1
+      },
+      {
+        lesson: "සතර බ්‍රහ්ම විහරණ",
+        question: "අනුන්ගේ දියුණුව සහ සැපත දැක සතුටු වීමේ උතුම් ගුණය කුමක්ද?",
+        options: ["මුදිතාව", "මෛත්‍රිය", "කරුණාව", "දානය"],
+        answer: 0
+      },
+      {
+        lesson: "සතර බ්‍රහ්ම විහරණ",
+        question: "ලාභ-අලාභ, යස-අයස, නින්දා-ප්‍රශංසා, සැප-දුක් යන අෂ්ටලෝක ධර්මයන්හිදී කම්පා නොවී මැදහත්ව සිටීම කුමක්ද?",
+        options: ["මෛත්‍රිය", "කරුණාව", "උපේක්ෂාව", "මුදිතාව"],
+        answer: 2
+      },
+      {
+        lesson: "ත්‍රිපිටක සාහිත්‍යය",
+        question: "බුදුරජාණන් වහන්සේගේ ධර්මය අඩංගු ත්‍රිපිටකයේ ප්‍රධාන කොටස් තුන මොනවාද?",
+        options: [
+          "විනය පිටකය, සූත්‍ර පිටකය, අභිධර්ම පිටකය",
+          "දීඝ නිකාය, මජ්ඣිම නිකාය, සංයුත්ත නිකාය",
+          "ධම්මපදය, ජාතක පොත, පිරිත් පොත",
+          "සීල, සමාධි, ප්‍රඥා"
+        ],
+        answer: 0
+      },
+      {
+        lesson: "ත්‍රිපිටක සාහිත්‍යය",
+        question: "භික්ෂු සහ භික්ෂුණීන් වහන්සේලා උදෙසා පනවන ලද ශික්ෂා පද ඇතුළත් පිටකය කුමක්ද?",
+        options: ["සූත්‍ර පිටකය", "අභිධර්ම පිටකය", "විනය පිටකය", "ඛුද්දක නිකාය"],
+        answer: 2
+      },
+      {
+        lesson: "ත්‍රිපිටක සාහිත්‍යය",
+        question: "සූත්‍ර පිටකයට අයත් නිකාය ග්‍රන්ථ ගණන කීයද?",
+        options: ["තුනකි", "හතරකි", "පහකි", "හයකි"],
+        answer: 2
+      },
+      {
+        lesson: "ත්‍රිපිටක සාහිත්‍යය",
+        question: "ධම්මපදය සහ ජාතක පාළිය අයත් වන්නේ සූත්‍ර පිටකයේ කුමන නිකායටද?",
+        options: ["දීඝ නිකායට", "මජ්ඣිම නිකායට", "අංගුත්තර නිකායට", "ඛුද්දක නිකායට"],
+        answer: 3
+      },
+      {
+        lesson: "ත්‍රිපිටක සාහිත්‍යය",
+        question: "ශ්‍රී ලංකාවේදී ත්‍රිපිටක ධර්මය ප්‍රථම වරට ග්‍රන්ථාරූඪ කරන ලද්දේ කුමන ස්ථානයකදීද?",
+        options: ["මිහින්තලේදී", "මාතලේ අලුවිහාරයේදී", "අනුරාධපුර මහාවිහාරයේදී", "තම්බපණ්ණියේදී"],
+        answer: 1
+      },
+      {
+        lesson: "ආර්ය අෂ්ටාංගික මාර්ගය",
+        question: "චතුරාර්ය සත්‍යයේ සිව්වන ආර්ය සත්‍යය වන දුක්ඛ නිරෝධ ගාමිණී පටිපදා ආර්ය සත්‍යය කුමක්ද?",
+        options: ["දස අකුසල්", "ආර්ය අෂ්ටාංගික මාර්ගය", "පංච නීවරණ", "සතර සතිපට්ඨානය"],
+        answer: 1
+      },
+      {
+        lesson: "ආර්ය අෂ්ටාංගික මාර්ගය",
+        question: "ආර්ය අෂ්ටාංගික මාර්ගයේ ප්‍රථම අංගය කුමක්ද?",
+        options: ["සම්මා සංකප්ප", "සම්මා වාචා", "සම්මා දිට්ඨි", "සම්මා සති"],
+        answer: 2
+      },
+      {
+        lesson: "ආර්ය අෂ්ටාංගික මාර්ගය",
+        question: "සම්මා වාචා, සම්මා කම්මන්ත, සම්මා ආජීව යන අංග තුන අයත් වන්නේ ත්‍රිශික්ෂාවේ කුමන කොටසටද?",
+        options: ["සීල ශික්ෂාවට", "සමාධි ශික්ෂාවට", "ප්‍රඥා ශික්ෂාවට", "භාවනා ශික්ෂාවට"],
+        answer: 0
+      },
+      {
+        lesson: "ආර්ය අෂ්ටාංගික මාර්ගය",
+        question: "ධාර්මිකව ජීවිකාව පවත්වාගෙන යෑම ආර්ය අෂ්ටාංගික මාර්ගයේ කුමන අංගයෙන් ඉගැන්වේද?",
+        options: ["සම්මා කම්මන්ත", "සම්මා ආජීව", "සම්මා වායාම", "සම්මා සංකප්ප"],
+        answer: 1
+      },
+      {
+        lesson: "බුදු සිරිත",
+        question: "බුදුරජාණන් වහන්සේ ප්‍රථම ධර්ම දේශනාව වන ධම්මචක්කප්පවත්තන සූත්‍රය දේශනා කළේ කා හටද?",
+        options: ["යසකුල පුත්‍රයාට", "පස්වග තවුසන්ට", "සැරියුත් මුගලන් දෙනමට", "බිම්බිසාර රජතුමාට"],
+        answer: 1
+      },
+      {
+        lesson: "බුදු සිරිත",
+        question: "බුදුරජාණන් වහන්සේගේ ප්‍රථම ධර්ම දූත පිරිසට ඇතුළත් වූ රහතන් වහන්සේලා ගණන කීයද?",
+        options: ["පස් නමකි", "තිස් නමකි", "සැට නමකි", "සිය නමකි"],
+        answer: 2
+      },
+      {
+        lesson: "බුදු සිරිත",
+        question: "‘චරථ භික්ඛවේ චාරිකං බහුජන හිතාය බහුජන සුඛාය’ යනුවෙන් බුදුරජාණන් වහන්සේ භික්ෂූන්ට දුන් අවවාදය කුමක්ද?",
+        options: [
+          "ආරණ්‍යගතව භාවනා කරන්න",
+          "බොහෝ දෙනාගේ හිතසුව පිණිස ධර්ම චාරිකාවේ හැසිරෙන්න",
+          "විහාරාරාම ඉදිකරන්න",
+          "පොත්පත් ලියන්න"
+        ],
+        answer: 1
+      },
+      {
+        lesson: "බුදු සිරිත",
+        question: "බුදුරජාණන් වහන්සේ ශ්‍රී ලංකාවට ප්‍රථම වරට වැඩම කළේ කුමන පොහොය දිනයකද?",
+        options: ["වෙසක් පොහොය දින", "පොසොන් පොහොය දින", "දුරුතු පොහොය දින", "බක් පොහොය දින"],
+        answer: 2
+      },
+      {
+        lesson: "බුදු සිරිත",
+        question: "බුදුරජාණන් වහන්සේගේ දෙවන ලංකා ගමන සිදුවූයේ කුමන ස්ථානයටද?",
+        options: ["මහියංගණයට", "නාගදීපයට", "කැලණියට", "සමනොළ කන්දට"],
+        answer: 1
+      },
+      {
+        lesson: "බුදු සිරිත",
+        question: "චූලෝදර සහ මහෝදර යන නා රජුන් දෙදෙනා අතර ඇති වූ ගැටුමට මුල් වූ වස්තුව කුමක්ද?",
+        options: ["මැණික් පුටුවක්", "රන් ඔටුන්නක්", "රාජ්‍ය සීමාවක්", "ඇතෙකු"],
+        answer: 0
+      },
+      {
+        lesson: "බුදු සිරිත",
+        question: "බුදුරජාණන් වහන්සේ තෙවන වරට ලංකාවට වැඩම කළේ කාගේ ආරාධනාවකින්ද?",
+        options: ["සුමන සමන් දෙවියන්ගේ", "මණිඅක්ඛිත නා රජුගේ", "දේවානම්පියතිස්ස රජුගේ", "චූලෝදර නා රජුගේ"],
+        answer: 1
+      },
+      {
+        lesson: "ශාසන ඉතිහාසය",
+        question: "ප්‍රථම ධර්ම සංගායනාව පැවැත්වූයේ කුමන නගරයේදීද?",
+        options: ["විශාලා මහනුවර", "රජගහ නුවර", "පැළලුප් නුවර", "සැවැත් නුවර"],
+        answer: 1
+      },
+      {
+        lesson: "ශාසන ඉතිහාසය",
+        question: "ප්‍රථම ධර්ම සංගායනාවේ මූලාසනය හෙබවූ මහරහතන් වහන්සේ කවුද?",
+        options: ["ආනන්ද මහරහතන් වහන්සේ", "උපාලි මහරහතන් වහන්සේ", "මහා කාශ්‍යප මහරහතන් වහන්සේ", "මොග්ගලීපුත්ත තිස්ස මහරහතන් වහන්සේ"],
+        answer: 2
+      },
+      {
+        lesson: "ශාසන ඉතිහාසය",
+        question: "ප්‍රථම ධර්ම සංගායනාවට රාජ්‍ය අනුග්‍රහය දැක්වූ රජතුමා කවුද?",
+        options: ["බිම්බිසාර රජතුමා", "අජාසත්ත රජතුමා", "ධර්මාශෝක රජතුමා", "කාලාශෝක රජතුමා"],
+        answer: 1
+      },
+      {
+        lesson: "ශාසන ඉතිහාසය",
+        question: "තෙවන ධර්ම සංගායනාව පැවැත්වීමට අනුග්‍රහය දැක්වූ අධිරාජයා කවුද?",
+        options: ["චන්ද්‍රගුප්ත මෞර්ය", "ධර්මාශෝක අධිරාජයා", "කණිෂ්ක රජතුමා", "හර්ෂවර්ධන රජතුමා"],
+        answer: 1
+      },
+      {
+        lesson: "මහින්දාගමනය",
+        question: "මිහිඳු මහරහතන් වහන්සේ ලක්දිවට වැඩම කළ පොහොය දිනය කුමක්ද?",
+        options: ["වෙසක් පුර පසළොස්වක පොහොය", "පොසොන් පුර පසළොස්වක පොහොය", "ඇසළ පුර පසළොස්වක පොහොය", "නිකිණි පුර පසළොස්වක පොහොය"],
+        answer: 1
+      },
+      {
+        lesson: "මහින්දාගමනය",
+        question: "මිහිඳු මහරහතන් වහන්සේ දේවානම්පියතිස්ස රජතුමාට ප්‍රථමයෙන් දේශනා කළ සූත්‍රය කුමක්ද?",
+        options: ["මංගල සූත්‍රය", "චූලහත්ථිපදෝපම සූත්‍රය", "කරණීය මෙත්ත සූත්‍රය", "පරාභව සූත්‍රය"],
+        answer: 1
+      },
+      {
+        lesson: "මහින්දාගමනය",
+        question: "මිහිඳු මහරහතන් වහන්සේ දේවානම්පියතිස්ස රජතුමාගේ බුද්ධිය පරීක්ෂා කිරීමට ඇසූ ප්‍රශ්න මොනවාද?",
+        options: ["අඹ ප්‍රශ්නය සහ ඥාති ප්‍රශ්නය", "ගංගා ප්‍රශ්නය සහ කඳු ප්‍රශ්නය", "ධර්ම ප්‍රශ්නය සහ විනය ප්‍රශ්නය", "රාජ්‍ය ප්‍රශ්නය සහ සේනා ප්‍රශ්නය"],
+        answer: 0
+      },
+      {
+        lesson: "සඟමිත් තෙරණිය",
+        question: "සංඝමිත්තා මහරහත් තෙරණිය ශ්‍රී මහා බෝධීන් වහන්සේගේ දක්ෂිණ ශාඛාව වැඩමවාගෙන පැමිණියේ කුමන පොහොය දිනකද?",
+        options: ["ඉල් පොහොය දින", "උඳුවප් පොහොය දින", "දුරුතු පොහොය දින", "නවම් පොහොය දින"],
+        answer: 1
+      },
+      {
+        lesson: "සඟමිත් තෙරණිය",
+        question: "ලංකාවේ ප්‍රථම වරට පැවිදි බව ලබා රහත් ඵලයට පත් වූ කුමරිය කවුද?",
+        options: ["විහාරමහා දේවිය", "අනුලා දේවිය", "හේමමාලා කුමරිය", "සෝමා දේවිය"],
+        answer: 1
+      },
+      {
+        lesson: "බෞද්ධ සාරධර්ම",
+        question: "සිඟාලෝවාද සූත්‍රයට අනුව දරුවන් විසින් දෙමව්පියන්ට ඉටු කළ යුතු යුතුකම් ගණන කීයද?",
+        options: ["තුනකි", "හතරකි", "පහකි", "හයකි"],
+        answer: 2
+      },
+      {
+        lesson: "බෞද්ධ සාරධර්ම",
+        question: "සිඟාලෝවාද සූත්‍රයේදී දෙමව්පියන් සංකේතවත් කර ඇත්තේ කුමන දිශාව ලෙසද?",
+        options: ["නැගෙනහිර දිශාව", "දකුණු දිශාව", "බටහිර දිශාව", "උතුරු දිශාව"],
+        answer: 0
+      },
+      {
+        lesson: "බෞද්ධ සාරධර්ම",
+        question: "සිඟාලෝවාද සූත්‍රයට අනුව ගුරුවරුන් සංකේතවත් කර ඇත්තේ කුමන දිශාව ලෙසද?",
+        options: ["නැගෙනහිර දිශාව", "දකුණු දිශාව", "බටහිර දිශාව", "යට දිශාව"],
+        answer: 1
+      },
+      {
+        lesson: "බෞද්ධ සාරධර්ම",
+        question: "සතර සංග්‍රහ වස්තුවලට අයත් නොවන කරුණ කුමක්ද?",
+        options: ["දානය", "ප්‍රිය වචනය", "අර්ථ චර්යාව", "මසුරුකම"],
+        answer: 3
+      },
+      {
+        lesson: "බෞද්ධ සාරධර්ම",
+        question: "‘සමානාත්මතාවය’ යන සතර සංග්‍රහ වස්තුවෙන් අදහස් වන්නේ කුමක්ද?",
+        options: [
+          "අනුන්ට ධනය බෙදා දීම",
+          "උස් පහත් භේදයකින් තොරව සැමට සමානව සැලකීම",
+          "මිහිරි වචන කතා කිරීම",
+          "අනුන්ගේ දියුණුවට උදව් කිරීම"
+        ],
+        answer: 1
+      },
+      {
+        lesson: "ධර්ම කරුණු",
+        question: "බුදු දහමේ ඉගැන්වෙන ත්‍රිවිධ පුණ්‍ය ක්‍රියා මොනවාද?",
+        options: [
+          "දාන, සීල, භාවනා",
+          "බුද්ධ, ධම්ම, සංඝ",
+          "ලෝභ, ද්වේෂ, මෝහ",
+          "අනිච්ච, දුක්ඛ, අනත්ත"
+        ],
+        answer: 0
+      },
+      {
+        lesson: "ධර්ම කරුණු",
+        question: "සියලු අකුසල්වලට මුල් වන අකුසල මූල තුන මොනවාද?",
+        options: [
+          "අලෝභ, අදෝස, අමෝහ",
+          "ලෝභ, ද්වේෂ, මෝහ",
+          "සීල, සමාධි, ප්‍රඥා",
+          "මෛත්‍රිය, කරුණාව, මුදිතාව"
+        ],
+        answer: 1
+      },
+      {
+        lesson: "ධර්ම කරුණු",
+        question: "කයින් සිදුවන අකුසල් ගණන කීයද?",
+        options: ["තුනකි", "හතරකි", "පහකි", "දහයකි"],
+        answer: 0
+      },
+      {
+        lesson: "ධර්ම කරුණු",
+        question: "වචනයෙන් සිදුවන අකුසල් ගණන කීයද?",
+        options: ["දෙකකි", "තුනකි", "හතරකි", "පහකි"],
+        answer: 2
+      },
+      {
+        lesson: "ධර්ම කරුණු",
+        question: "පරුෂ වචන කතා කිරීම අයත් වන්නේ කුමන අකුසල් කොටසටද?",
+        options: ["කාය දුශ්චරිතයට", "වචී දුශ්චරිතයට", "මනෝ දුශ්චරිතයට", "පංච ආනන්තරිය පාපකර්මවලට"],
+        answer: 1
+      },
+      {
+        lesson: "බෞද්ධ සංස්කෘතිය",
+        question: "පන්සලක ඇති ත්‍රිවිධ චෛත්‍යයන් මොනවාද?",
+        options: [
+          "ශාරීරික, පාරිභෝගික, උද්දේසික",
+          "ධාතු මන්දිරය, ධර්ම ශාලාව, සංඝාවාසය",
+          "මහා සෑය, අභයගිරිය, ජේතවනය",
+          "බෝධිය, පිළිම ගෙය, පොහොය ගෙය"
+        ],
+        answer: 0
+      },
+      {
+        lesson: "බෞද්ධ සංස්කෘතිය",
+        question: "ජය ශ්‍රී මහා බෝධීන් වහන්සේ අයත් වන්නේ කුමන චෛත්‍ය කොටසටද?",
+        options: ["ශාරීරික චෛත්‍යයට", "පාරිභෝගික චෛත්‍යයට", "උද්දේසික චෛත්‍යයට", "ස්තූප චෛත්‍යයට"],
+        answer: 1
+      },
+      {
+        lesson: "බෞද්ධ සංස්කෘතිය",
+        question: "බුදු පිළිම වහන්සේලා අයත් වන්නේ කුමන චෛත්‍ය කොටසටද?",
+        options: ["ශාරීරික චෛත්‍යයට", "පාරිභෝගික චෛත්‍යයට", "උද්දේසික චෛත්‍යයට", "ධාතු චෛත්‍යයට"],
+        answer: 2
+      },
+      {
+        lesson: "බෞද්ධ සංස්කෘතිය",
+        question: "බෞද්ධ කොඩියේ ඇති වර්ණ ගණන කීයද?",
+        options: ["හතරකි", "පහකි", "හයකි", "හතකි"],
+        answer: 2
+      },
+      {
+        lesson: "බෞද්ධ සංස්කෘතිය",
+        question: "බෞද්ධ කොඩියේ ‘ප්‍රභාස්වර’ වර්ණයෙන් සංකේතවත් වන්නේ කුමක්ද?",
+        options: [
+          "බුදුරජාණන් වහන්සේගේ ශ්‍රී දේහයෙන් විහිදුණු ෂඩ්වර්ණ රශ්මියේ එකතුව",
+          "ශ්‍රී ලංකාවේ ස්වභාවික සෞන්දර්යය",
+          "සතර බ්‍රහ්ම විහරණ",
+          "පංචශීල ප්‍රතිපදාව"
+        ],
+        answer: 0
+      },
+      {
+        lesson: "පොහොය දින වැදගත්කම",
+        question: "බුදුරජාණන් වහන්සේගේ උපත, බුදුවීම සහ පරිනිර්වාණය යන තෙමඟුල සිදු වූ පොහොය දිනය කුමක්ද?",
+        options: ["පොසොන් පොහොය", "වෙසක් පොහොය", "ඇසළ පොහොය", "මැදින් පොහොය"],
+        answer: 1
+      },
+      {
+        lesson: "පොහොය දින වැදගත්කම",
+        question: "භික්ෂූන් වහන්සේලා පෙර වස් සමාදන් වන්නේ කුමන පොහොය දිනට පසු දිනද?",
+        options: ["පොසොන් පොහොය", "ඇසළ පොහොය", "නිකිණි පොහොය", "බිනර පොහොය"],
+        answer: 1
+      },
+      {
+        lesson: "පොහොය දින වැදගත්කම",
+        question: "ප්‍රථම ධර්ම සංගායනාව පැවැත්වීම ආරම්භ කළේ කුමන පොහොය දිනයකද?",
+        options: ["වෙසක් පොහොය", "පොසොන් පොහොය", "නිකිණි පොහොය", "වප් පොහොය"],
+        answer: 2
+      },
+      {
+        lesson: "පොහොය දින වැදගත්කම",
+        question: "කඨින චීවර පූජා පින්කම් සිදු කරන මාසය හඳුන්වන්නේ කුමන නමකින්ද?",
+        options: ["වස්සාන මාසය", "චීවර මාසය", "හේමන්ත මාසය", "ගිම්හාන මාසය"],
+        answer: 1
+      },
+      {
+        lesson: "බෞද්ධ සාරධර්ම",
+        question: "‘කළගුණ සැලකීම’ (කෘතගුණ සැලකීම) බුදුරජාණන් වහන්සේ ආදර්ශයෙන්ම පෙන්වා දුන්නේ කුමන ස්ථානයකදීද?",
+        options: [
+          "අනිමිසලෝචන පූජාව පැවැත්වීමෙන්",
+          "දම්සක් පැවතුම් සූත්‍රය දේශනා කිරීමෙන්",
+          "කිඹුල්වත් පුරයට වැඩම කිරීමෙන්",
+          "ජේතවනාරාමය පිළිගැනීමෙන්"
+        ],
+        answer: 0
+      }
+    ];
+
+    // Application State
+    const RESULT_PASSWORD = "12345";
+    let selectedQuestionCount = 20;
+    let activeQuestions = [];
+    let currentQuestionIndex = 0;
+
+    /**
+     * Tracks user answers for the current quiz session.
+     * Each entry: { selectedIndex: number | null, attemptsUsed: number }
+     * attemptsUsed:
+     *   0 = Not answered yet
+     *   1 = Answered once (1 change still remaining!)
+     *   2 = Changed answer once (Locked! No more changes allowed)
+     */
+    let userResponses = [];
+
+    // Initialize UI counts on load
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("totalBankCount").textContent = QUESTION_BANK.length;
+      document.getElementById("customCountInput").max = QUESTION_BANK.length;
+    });
+
+    /**
+     * Handle Preset Pill Selection on Start Screen
+     */
+    function selectPresetCount(count, btnElement) {
+      const errorMsg = document.getElementById("countErrorMsg");
+      errorMsg.classList.add("hidden");
+
+      // Update active pill styling
+      document.querySelectorAll(".preset-btn").forEach(btn => {
+        btn.classList.remove("border-amber-500", "bg-amber-50", "text-amber-900", "shadow-sm");
+        btn.classList.add("border-slate-200", "bg-white", "text-slate-700");
+      });
+
+      btnElement.classList.remove("border-slate-200", "bg-white", "text-slate-700");
+      btnElement.classList.add("border-amber-500", "bg-amber-50", "text-amber-900", "shadow-sm");
+
+      const finalCount = count === "ALL" ? QUESTION_BANK.length : count;
+      selectedQuestionCount = finalCount;
+      document.getElementById("customCountInput").value = finalCount;
+    }
+
+    /**
+     * Handle Manual Number Input
+     */
+    function handleCustomCountInput(val) {
+      const errorMsg = document.getElementById("countErrorMsg");
+      errorMsg.classList.add("hidden");
+
+      // Clear active state from preset buttons
+      document.querySelectorAll(".preset-btn").forEach(btn => {
+        btn.classList.remove("border-amber-500", "bg-amber-50", "text-amber-900", "shadow-sm");
+        btn.classList.add("border-slate-200", "bg-white", "text-slate-700");
+      });
+
+      const parsed = parseInt(val, 10);
+      selectedQuestionCount = isNaN(parsed) ? 0 : parsed;
+    }
+
+    /**
+     * Fisher-Yates Shuffle Algorithm for Randomizing Questions
+     */
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    /**
+     * Start the Quiz
+     */
+    function startQuiz() {
+      const errorMsg = document.getElementById("countErrorMsg");
+      const maxQuestions = QUESTION_BANK.length;
+
+      if (!selectedQuestionCount || selectedQuestionCount < 1 || selectedQuestionCount > maxQuestions) {
+        errorMsg.textContent = `කරුණාකර 1 සිට ${maxQuestions} දක්වා නිවැරදි ප්‍රශ්න ගණනක් තෝරන්න.`;
+        errorMsg.classList.remove("hidden");
+        return;
+      }
+
+      errorMsg.classList.add("hidden");
+
+      // Shuffle and slice questions
+      const shuffled = shuffleArray(QUESTION_BANK);
+      activeQuestions = shuffled.slice(0, selectedQuestionCount);
+      currentQuestionIndex = 0;
+
+      // Initialize user response tracking (2 chances per question)
+      userResponses = activeQuestions.map(() => ({
+        selectedIndex: null,
+        attemptsUsed: 0
+      }));
+
+      // Switch screens
+      switchScreen("quizScreen");
+      document.getElementById("headerHomeBtn").classList.remove("hidden");
+      document.getElementById("headerHomeBtn").classList.add("inline-flex");
+
+      renderQuestion();
+    }
+
+    /**
+     * Render Current Question & Option Buttons
+     */
+    function renderQuestion() {
+      const qObj = activeQuestions[currentQuestionIndex];
+      const resp = userResponses[currentQuestionIndex];
+      const total = activeQuestions.length;
+
+      // Update header counters and progress bar
+      document.getElementById("currentQNum").textContent = currentQuestionIndex + 1;
+      document.getElementById("totalQNum").textContent = total;
+      document.getElementById("lessonBadge").textContent = qObj.lesson;
+
+      const progressPct = ((currentQuestionIndex + 1) / total) * 100;
+      document.getElementById("progressBar").style.width = `${progressPct}%`;
+
+      // Update Question Text
+      document.getElementById("questionText").textContent = `${currentQuestionIndex + 1}. ${qObj.question}`;
+
+      // Update 2-Chances Status Badge & Hint
+      const chanceBadge = document.getElementById("chanceBadge");
+      const chanceText = document.getElementById("chanceText");
+      const selectionHint = document.getElementById("selectionHint");
+
+      if (resp.attemptsUsed === 0) {
+        chanceBadge.className = "inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 transition-colors";
+        chanceText.textContent = "පිළිතුර තේරීමට අවස්ථා 2ක් ඇත";
+        selectionHint.textContent = "ඔබට පිළිතුරක් තේරීමෙන් පසු අවශ්‍ය නම් 1 වතාවක් එය වෙනස් කළ හැක.";
+        selectionHint.className = "mt-4 text-xs sm:text-sm text-center font-medium text-slate-500 min-h-[20px]";
+      } else if (resp.attemptsUsed === 1) {
+        chanceBadge.className = "inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold px-3 py-1.5 rounded-xl bg-amber-100 text-amber-800 border border-amber-300 transition-colors";
+        chanceText.textContent = "වෙනස් කිරීමට තව අවස්ථා 1ක් ඇත";
+        selectionHint.textContent = "ඔබ පිළිතුරක් තෝරා ඇත. වෙනස් කිරීමට අවශ්‍ය නම් වෙනත් පිළිතුරක් තෝරන්න (අවසන් අවස්ථාව).";
+        selectionHint.className = "mt-4 text-xs sm:text-sm text-center font-semibold text-amber-700 min-h-[20px]";
+      } else {
+        chanceBadge.className = "inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 border border-slate-300 transition-colors";
+        chanceText.textContent = "වෙනස් කිරීමේ අවස්ථා අවසන්";
+        selectionHint.textContent = "ඔබ පිළිතුර වෙනස් කිරීමේ අවස්ථා 2ම භාවිතා කර ඇත. ඊළඟ ප්‍රශ්නයට යන්න.";
+        selectionHint.className = "mt-4 text-xs sm:text-sm text-center font-semibold text-slate-600 min-h-[20px]";
+      }
+
+      // Render Options
+      const optionsContainer = document.getElementById("optionsContainer");
+      optionsContainer.innerHTML = "";
+      const sinhalaLabels = ["(1)", "(2)", "(3)", "(4)"];
+      const isLocked = resp.attemptsUsed >= 2;
+
+      qObj.options.forEach((optText, idx) => {
+        const isSelected = resp.selectedIndex === idx;
+        const btn = document.createElement("button");
+        btn.type = "button";
+
+        // Determine button styling based on selection and lock status
+        let baseClasses = "w-full text-left p-4 rounded-2xl border-2 transition-all flex items-center justify-between gap-3 ";
+        if (isSelected) {
+          baseClasses += "border-amber-500 bg-amber-50/95 text-amber-950 font-bold shadow-sm ring-2 ring-amber-500/20 ";
+        } else if (isLocked) {
+          baseClasses += "border-slate-200 bg-slate-50/70 text-slate-400 cursor-not-allowed ";
+        } else {
+          baseClasses += "border-slate-200 bg-white hover:border-amber-400 hover:bg-amber-50/40 text-slate-800 font-medium cursor-pointer active:scale-[0.99] ";
+        }
+
+        btn.className = baseClasses;
+        if (isLocked && !isSelected) {
+          btn.disabled = true;
+        }
+
+        btn.onclick = () => handleOptionSelect(idx);
+
+        btn.innerHTML = `
+          <div class="flex items-start gap-3">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg text-xs font-extrabold shrink-0 mt-0.5 ${
+              isSelected
+                ? "bg-amber-500 text-white"
+                : isLocked
+                ? "bg-slate-200 text-slate-400"
+                : "bg-slate-100 text-slate-700"
+            }">
+              ${sinhalaLabels[idx]}
+            </span>
+            <span class="text-sm sm:text-base leading-snug">${optText}</span>
+          </div>
+          ${
+            isSelected
+              ? `<span class="shrink-0 w-6 h-6 rounded-full bg-amber-500 text-white flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </span>`
+              : ""
+          }
+        `;
+
+        optionsContainer.appendChild(btn);
+      });
+
+      // Update Navigation Buttons
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const nextBtnText = document.getElementById("nextBtnText");
+
+      prevBtn.disabled = currentQuestionIndex === 0;
+      nextBtn.disabled = resp.selectedIndex === null;
+
+      if (currentQuestionIndex === total - 1) {
+        nextBtnText.textContent = "අවසන් කරන්න";
+      } else {
+        nextBtnText.textContent = "ඊළඟ ප්‍රශ්නය";
+      }
+    }
+
+    /**
+     * Handle Option Click with 2-Chance Rule
+     */
+    function handleOptionSelect(optionIdx) {
+      const resp = userResponses[currentQuestionIndex];
+
+      // If user already used both chances (initial + 1 change), prevent further changes
+      if (resp.attemptsUsed >= 2) {
+        return;
+      }
+
+      // If clicking the exact same already-selected option, do nothing (don't waste the 2nd chance)
+      if (resp.selectedIndex === optionIdx) {
+        return;
+      }
+
+      // Record selection and increment attempt count
+      resp.selectedIndex = optionIdx;
+      resp.attemptsUsed += 1;
+
+      renderQuestion();
+    }
+
+    /**
+     * Navigate to Previous Question
+     */
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        renderQuestion();
+      }
+    }
+
+    /**
+     * Navigate to Next Question or Finish Quiz
+     */
+    function nextQuestion() {
+      if (userResponses[currentQuestionIndex].selectedIndex === null) {
+        return;
+      }
+
+      if (currentQuestionIndex < activeQuestions.length - 1) {
+        currentQuestionIndex++;
+        renderQuestion();
+      } else {
+        // Finished all questions -> Go to Password Screen
+        showPasswordScreen();
+      }
+    }
+
+    /**
+     * Show Password Verification Screen
+     */
+    function showPasswordScreen() {
+      document.getElementById("resultPasswordInput").value = "";
+      document.getElementById("resultPasswordInput").type = "password";
+      document.getElementById("passwordErrorMsg").classList.add("hidden");
+      switchScreen("passwordScreen");
+
+      setTimeout(() => {
+        document.getElementById("resultPasswordInput").focus();
+      }, 150);
+    }
+
+    /**
+     * Toggle Password Visibility
+     */
+    function togglePasswordVisibility() {
+      const input = document.getElementById("resultPasswordInput");
+      input.type = input.type === "password" ? "text" : "password";
+    }
+
+    /**
+     * Verify Password ("12345") before showing results
+     */
+    function verifyPassword(event) {
+      event.preventDefault();
+      const input = document.getElementById("resultPasswordInput");
+      const errorMsg = document.getElementById("passwordErrorMsg");
+
+      if (input.value.trim() === RESULT_PASSWORD) {
+        errorMsg.classList.add("hidden");
+        calculateAndShowResults();
+      } else {
+        errorMsg.classList.remove("hidden");
+        input.classList.remove("animate-shake");
+        void input.offsetWidth; // trigger reflow to restart animation
+        input.classList.add("animate-shake");
+        input.value = "";
+        input.focus();
+      }
+    }
+
+    /**
+     * Calculate Final Score & Render Results Screen
+     */
+    function calculateAndShowResults() {
+      let correct = 0;
+      const total = activeQuestions.length;
+
+      activeQuestions.forEach((q, idx) => {
+        if (userResponses[idx].selectedIndex === q.answer) {
+          correct++;
+        }
+      });
+
+      const wrong = total - correct;
+      const percentage = Math.round((correct / total) * 100);
+
+      // Update Summary Numbers
+      document.getElementById("scorePercentage").textContent = `${percentage}%`;
+      document.getElementById("correctCount").textContent = `${correct} / ${total}`;
+      document.getElementById("wrongCount").textContent = wrong;
+
+      // Encouraging Sinhala Feedback Grade
+      const gradeTitle = document.getElementById("resultGradeTitle");
+      const gradeSubtitle = document.getElementById("resultGradeSubtitle");
+
+      if (percentage >= 85) {
+        gradeTitle.textContent = "අති විශිෂ්ටයි! සාධු! සාධු!";
+        gradeSubtitle.textContent = "ඔබ 8 ශ්‍රේණිය බුද්ධ ධර්මය විෂය පිළිබඳ ඉතා ඉහළ දැනුමක් පෙන්නුම් කර ඇත.";
+      } else if (percentage >= 65) {
+        gradeTitle.textContent = "ඉතා හොඳයි! සුබ පැතුම්!";
+        gradeSubtitle.textContent = "ඔබ හොඳින් පිළිතුරු සපයා ඇත. වැරදුණු ප්‍රශ්න පහතින් පරීක්ෂා කර බලන්න.";
+      } else if (percentage >= 40) {
+        gradeTitle.textContent = "හොඳ උත්සාහයක්!";
+        gradeSubtitle.textContent = "තවදුරටත් පෙළපොත කියවා නැවත උත්සාහ කිරීමෙන් ඉහළ ලකුණු ලබාගත හැක.";
+      } else {
+        gradeTitle.textContent = "තවදුරටත් උත්සාහ කරන්න!";
+        gradeSubtitle.textContent = "පහත නිවැරදි පිළිතුරු හොඳින් අධ්‍යයනය කර නැවත ප්‍රශ්නාවලියට මුහුණ දෙන්න.";
+      }
+
+      // Render Review Cards
+      renderReviewItems("ALL");
+      switchScreen("resultScreen");
+    }
+
+    /**
+     * Filter Review List (ALL vs WRONG)
+     */
+    function filterReview(mode, btnElement) {
+      document.querySelectorAll(".review-filter-btn").forEach(btn => {
+        btn.classList.remove("bg-slate-800", "text-white");
+        btn.classList.add("bg-slate-100", "text-slate-700");
+      });
+
+      btnElement.classList.remove("bg-slate-100", "text-slate-700");
+      btnElement.classList.add("bg-slate-800", "text-white");
+
+      renderReviewItems(mode);
+    }
+
+    /**
+     * Render Detailed Answer Review Cards
+     */
+    function renderReviewItems(filterMode) {
+      const container = document.getElementById("reviewContainer");
+      container.innerHTML = "";
+      let displayedCount = 0;
+
+      activeQuestions.forEach((q, idx) => {
+        const userChoice = userResponses[idx].selectedIndex;
+        const isCorrect = userChoice === q.answer;
+
+        if (filterMode === "WRONG" && isCorrect) {
+          return;
+        }
+
+        displayedCount++;
+        const card = document.createElement("div");
+        card.className = `p-4 rounded-2xl border-2 ${
+          isCorrect
+            ? "border-emerald-200 bg-emerald-50/50"
+            : "border-rose-200 bg-rose-50/50"
+        }`;
+
+        const userAnswerText = userChoice !== null ? q.options[userChoice] : "පිළිතුරක් ලබා දී නැත";
+        const correctAnswerText = q.options[q.answer];
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <p class="text-sm sm:text-base font-bold text-slate-900 leading-snug">
+              ${idx + 1}. ${q.question}
+            </p>
+            <span class="shrink-0 text-xs font-extrabold px-2.5 py-1 rounded-lg ${
+              isCorrect ? "bg-emerald-600 text-white" : "bg-rose-600 text-white"
+            }">
+              ${isCorrect ? "නිවැරදියි" : "වැරදියි"}
+            </span>
+          </div>
+
+          <div class="mt-3 space-y-1.5 text-xs sm:text-sm">
+            <div class="flex items-start gap-2">
+              <span class="font-bold text-slate-600 shrink-0">ඔබේ පිළිතුර:</span>
+              <span class="font-semibold ${isCorrect ? "text-emerald-800" : "text-rose-700"}">${userAnswerText}</span>
+            </div>
+            ${
+              !isCorrect
+                ? `<div class="flex items-start gap-2">
+                    <span class="font-bold text-emerald-800 shrink-0">නිවැරදි පිළිතුර:</span>
+                    <span class="font-bold text-emerald-700">${correctAnswerText}</span>
+                  </div>`
+                : ""
+            }
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      if (displayedCount === 0 && filterMode === "WRONG") {
+        container.innerHTML = `
+          <div class="text-center py-8 text-emerald-700 font-bold text-sm">
+            විශිෂ්ටයි! ඔබට කිසිදු ප්‍රශ්නයක් වැරදී නැත. සියලුම පිළිතුරු නිවැරදියි!
+          </div>
+        `;
+      }
+    }
+
+    /**
+     * Restart a New Round with Same Question Count
+     */
+    function restartSameSettings() {
+      startQuiz();
+    }
+
+    /**
+     * Confirm Returning Home during an Active Quiz
+     */
+    function confirmReturnHome() {
+      const isQuizActive = !document.getElementById("quizScreen").classList.contains("hidden");
+      if (isQuizActive) {
+        document.getElementById("confirmModal").classList.remove("hidden");
+      } else {
+        goHome();
+      }
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("confirmModal").classList.add("hidden");
+    }
+
+    /**
+     * Return to Start Screen
+     */
+    function goHome() {
+      switchScreen("startScreen");
+      document.getElementById("headerHomeBtn").classList.add("hidden");
+      document.getElementById("headerHomeBtn").classList.remove("inline-flex");
+    }
+
+    /**
+     * Helper to toggle visible screen
+     */
+    function switchScreen(screenId) {
+      ["startScreen", "quizScreen", "passwordScreen", "resultScreen"].forEach(id => {
+        const el = document.getElementById(id);
+        if (id === screenId) {
+          el.classList.remove("hidden");
+          el.classList.remove("animate-fade-up");
+          void el.offsetWidth;
+          el.classList.add("animate-fade-up");
+        } else {
+          el.classList.add("hidden");
+        }
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
+```
